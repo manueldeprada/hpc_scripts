@@ -145,6 +145,7 @@ When asked to identify "slop," point to the passage, explain what it fails to co
 - Use the ssh-mcp tools for remote commands and file transfer, and pass a short `timeout` on every call.
 - Every remote command must return within seconds. Start anything longer detached, with its output in a log file (`(setsid nohup CMD > LOG 2>&1 < /dev/null &)`), and poll the log with short calls. A command that leaves a background child attached to its output never returns and blocks the ssh-mcp server for every later call.
 - If ssh-mcp calls hang while the host answers on other ports, the ssh-mcp server is stuck. Ask the user to reconnect it with `/mcp`.
+- **macOS only (user's MacBook; ignore on Linux):** while the screen is locked, `ssh` cannot read the key passphrase from the Keychain and fails with "Permission denied (publickey)". `vps305508` and `github.com` avoid this through a second agent (`~/.ssh/unattended.sock`) that holds the key in memory. Before long unattended work, load the key with the screen unlocked: `ssh -o BatchMode=yes -T git@github.com`. Check it with `SSH_AUTH_SOCK=~/.ssh/unattended.sock ssh-add -l`. If it is not loaded and the screen is locked, push to GitHub over HTTPS with `gh auth git-credential` as the credential helper, and wait for the user for other hosts. Do not look for other keys.
 
 ## Scratch files and reusable tools
 
