@@ -85,6 +85,39 @@ Use contemporary American English. Singular "they" and split infinitives are acc
 - Use lists for parallel items, steps, and comparisons. Use connected prose for an argument. Avoid tiny tables when a sentence expresses the information more clearly.
 - Use the target format's native markup. Do not leave Markdown in LaTeX or citation-tool artifacts in a finished document.
 
+## Paper style and structure
+
+These rules apply to research papers in addition to the sections above. Prose should synthesize findings, relate constantly to high-level points, and use numerical evidence selectively. Avoid narrating plots or overwhelming the reader with numbers.
+
+### Abstract, introduction, and methods
+
+- The abstract states the question, why it is hard to answer, what makes it answerable here, what is varied, and each finding as a qualitative claim. Leave exact figures out: "orders of magnitude more" over "2.6 to 3.1 orders of magnitude more."
+- Give a number no more precision than its weakest input supports. When one side of a comparison is a rough estimate, state the gap as an order of magnitude and report the computed value once, where the estimate is derived.
+- Describe a pipeline as ordered steps ("First," "Next," "Finally"), one step per sentence, with "we" as the actor: "we programmatically choose the operands" over "Python chooses the operands."
+- Follow a design choice with its purpose in the next sentence: "This allows us to verify correctness deterministically."
+- The main text carries what a reader needs to follow the experiments: what the model is, what is varied, and how the metrics are used. Layer counts, learning rates, iteration numbers, library names, and filter statistics go to an appendix section with tables.
+- Introduce a dataset, condition, or term by its purpose and then name it: "... to test whether X. We call this data Y." Put a provisional name behind a macro so it can be renamed in one place. Do not use one name for two objects.
+- Describe every item of a list of conditions in a clause. A list of identifiers (standard codes, run names) is not a description.
+- Describe the general procedure and present the worked case as an example of it.
+- State the assumption behind an estimate in its own sentence and say which way it biases the result. Leave out inputs that a reviewer can contest and that the argument does not need.
+- Name the split each reported number comes from (validation or test), and say how each split was built.
+
+### Results
+
+- Each results paragraph answers one question. Open with what is varied or compared and the figure reference, state the finding in words, and close with the general consequence. Support it with at most one or two numbers, rounded as the claim needs ("about half," "15 percentage points").
+- Do not list the values of the plotted points in prose. The figure shows them and an appendix table holds them.
+- The bold first sentence of a caption is the takeaway as a general claim: "Larger models reach higher accuracy under the same data constraints" over "The 5B model reaches 97% with examples that bring the 0.6B model to 86%." The rest of the caption says the high-level points of the plot without reading the plot out loud.
+- Write the strongest general claim the data support and no stronger. "Reach higher accuracy from the same data" needs one shared budget. "Are more data-efficient" needs the number of examples required for a fixed accuracy.
+- Name the subject of a takeaway ("LittleLearner needs ...") instead of using a pronoun.
+
+### Related work and section structure
+
+- For a contested question, say that it is contested, then give each side its own topic sentence, which states the position and how many arguments follow: "On the one hand, ...", "On the other hand, ... three main arguments. First, ..."
+- Keep the standard section sequence (Introduction, Related Work, Method, Results, Discussion, Conclusion). Fold a section whose heading does not fit into the nearest standard section: background and debates into Related Work, proposals and outlook into Discussion.
+- Headings and paragraph labels are short topic words.
+- Figures are vector PDFs, not JPG or PNG.
+- In a shared draft, comment out a coauthor's sentence or a large block that you replace, so that the previous version stays in the source.
+
 ## Sources and attribution
 
 - Attribute a claim to a source that actually supports it. Name the source or author instead of writing "experts say," "observers note," or "research suggests" without attribution.
